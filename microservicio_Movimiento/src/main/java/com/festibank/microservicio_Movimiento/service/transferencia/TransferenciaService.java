@@ -1,5 +1,6 @@
 package com.festibank.microservicio_Movimiento.service.transferencia;
 
+import com.festibank.microservicio_Movimiento.client.CuentaClientRest;
 import com.festibank.microservicio_Movimiento.dto.movimiento.MovimientoRequestDTO;
 import com.festibank.microservicio_Movimiento.dto.transferencia.TransferenciaRequestDTOCreate;
 import com.festibank.microservicio_Movimiento.dto.transferencia.TransferenciaResponseDTO;
@@ -8,6 +9,7 @@ import com.festibank.microservicio_Movimiento.mapper.transferencia.Transferencia
 import com.festibank.microservicio_Movimiento.model.Transferencia;
 import com.festibank.microservicio_Movimiento.repository.TransferenciaRepository;
 import com.festibank.microservicio_Movimiento.service.movimiento.IMovimientoService;
+import com.festibank.microservicio_Movimiento.utils.EstadoTransferencia;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,9 @@ public class TransferenciaService implements ITransferenciaService{
     @Autowired
     private IMovimientoService movimientoService;
 
+    @Autowired
+    private CuentaClientRest cuentaClient;
+
     @Override
     public TransferenciaResponseDTO detralleId(Long id) {
         Transferencia transferencia = repository.findById(id)
@@ -38,9 +43,12 @@ public class TransferenciaService implements ITransferenciaService{
     @Override
     public TransferenciaResponseDTOListado listadoPorCuentaId(Long cuentaId) {
         List<Transferencia> transferencias =
-                repository.findByCuentaIdOrderByFechaCreacionDesc(cuentaId);
+                repository.findByCuentaOrigenIdOrderByFechaCreacionDesc(cuentaId);
 
-        return TransferenciaMapper.toListDTO(transferencias);
+        TransferenciaResponseDTOListado listaNueva = TransferenciaMapper.toListDTO(transferencias);
+        listaNueva.setNombreCuenta(cuentaClient.detallePorIdCuenta(cuentaId).getNombre());
+
+        return listaNueva;
     }
 
     @Override
@@ -69,7 +77,7 @@ public class TransferenciaService implements ITransferenciaService{
         movimientoService.debito(movimientoRequest, dtoCreate.getCuentaOrigenId());
 
         // Realizar crédito
-        movimientoService.credito(movimientoRequest, dtoCreate.getCuentaDestinoId());
+        movimientoService.creditoSinCuenta(dtoCreate.getImporte(), dtoCreate.getCuentaDestinoId());
 
         // Crear entidad transferencia
         Transferencia transferencia = new Transferencia();
@@ -78,6 +86,7 @@ public class TransferenciaService implements ITransferenciaService{
         transferencia.setImporte(dtoCreate.getImporte());
         transferencia.setClaveIdempotencia(dtoCreate.getReferencia());
         transferencia.setFechaCreacion(LocalDateTime.now());
+        transferencia.setEstado(EstadoTransferencia.COMPLETADO);
 
         Transferencia guardada = repository.save(transferencia);
 

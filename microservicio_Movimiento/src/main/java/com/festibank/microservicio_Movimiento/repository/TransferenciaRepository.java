@@ -10,5 +10,7 @@ import java.util.List;
 @Repository
 public interface TransferenciaRepository extends JpaRepository<Transferencia,Long> {
 
-    List<Transferencia> findByCuentaIdOrderByFechaCreacionDesc(Long cuentaId);
+
+    List<Transferencia> findByCuentaOrigenIdOrderByFechaCreacionDesc(Long cuentaId);
+//    List<Transferencia> findByCuentaIdOrderByFechaCreacionDesc(Long cuentaId);
 }

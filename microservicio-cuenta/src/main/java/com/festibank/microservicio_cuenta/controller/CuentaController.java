@@ -19,7 +19,7 @@ public class CuentaController {
     private ICuentaService service;
 
     @GetMapping("/{id}")
-    @Operation(description = "Obtiene una cuenta con toda su información.")
+    @Operation(description = "Obtiene la información del nombre y password de una cuenta")
     public ResponseEntity<CuentaResponseDTOView> detalle(@PathVariable Long id) {
         return ResponseEntity.ok(service.detallePorId(id));
     }
@@ -31,6 +31,13 @@ public class CuentaController {
             @RequestBody CuentaDTO cuentaDTO) {
         return ResponseEntity.ok(service.detallePorNombrePassword(cuentaDTO));
     }
+
+    @GetMapping("/interna/{id}")
+    @Operation(description = "Obtiene toda la información de la cuenta , excepto el password")
+    public ResponseEntity<CuentaResponseDTO> detallePorIdCuenta(@PathVariable Long id) {
+        return ResponseEntity.ok(service.detallePorIdCuenta(id));
+    }
+
 
     @PostMapping("/{id}")
     @Operation(description = "Crea una cuenta")

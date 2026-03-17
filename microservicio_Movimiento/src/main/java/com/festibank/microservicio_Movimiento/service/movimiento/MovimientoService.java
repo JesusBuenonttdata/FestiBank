@@ -46,7 +46,7 @@ public class MovimientoService implements IMovimientoService {
     }
 
     @Override
-    public MovimientoResponseDTO credito(MovimientoRequestDTO request, Long cuentaId) {
+    public MovimientoResponseDTO creditoConCuenta(MovimientoRequestDTO request, Long cuentaId) {
         CuentaRequestDTO cuentaRequestDTO = new CuentaRequestDTO(request.getNombre(),request.getPassword());
         CuentaDTO cuentaModificada = cuenta.detallePorNombrePassword(cuentaRequestDTO);
         Movimiento movimiento = new Movimiento();
@@ -59,6 +59,32 @@ public class MovimientoService implements IMovimientoService {
         movimiento.setCuentaId(cuentaId);
         movimiento.setTipo(TipoMovimiento.CREDITO);
         movimiento.setImporte(request.getImporte());
+        movimiento.setReferencia("Manualmente...Se modificará en futuro");
+        movimiento.setFechaCreacion(LocalDateTime.now());
+
+        Movimiento nuevoMovimiento =repository.save(movimiento);
+
+        return MovimientoMapper.toDTO(nuevoMovimiento);
+    }
+
+    @Override
+    public MovimientoResponseDTO creditoSinCuenta(BigDecimal dinero, Long cuentaId) {
+        //Pedir cuenta por Id
+        CuentaDTO cuentaModificada = cuenta.detallePorIdCuenta(cuentaId);
+        Movimiento movimiento = new Movimiento();
+
+        //añadir saldo nuevo a la cuenta
+
+        BigDecimal saldoSumado = cuentaModificada.getSaldo().add(dinero);
+        cuentaModificada.setSaldo(saldoSumado);
+
+        //Guardar el saldo nuevo
+
+        cuenta.editarSaldo(cuentaId,saldoSumado);
+
+        movimiento.setCuentaId(cuentaId);
+        movimiento.setTipo(TipoMovimiento.CREDITO);
+        movimiento.setImporte(dinero); // se cambiará en otro momento
         movimiento.setReferencia("Manualmente...Se modificará en futuro");
         movimiento.setFechaCreacion(LocalDateTime.now());
 

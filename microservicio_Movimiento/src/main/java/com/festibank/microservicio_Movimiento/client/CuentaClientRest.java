@@ -15,4 +15,7 @@ public interface CuentaClientRest {
 
     @PutMapping("/cuenta/saldo/{id}")
      void editarSaldo(@PathVariable Long id, @RequestBody BigDecimal saldo);
+
+    @GetMapping("/cuenta/interna/{id}")
+    CuentaDTO detallePorIdCuenta(@PathVariable Long id);
 }

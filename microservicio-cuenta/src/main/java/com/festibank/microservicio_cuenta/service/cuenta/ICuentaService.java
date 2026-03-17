@@ -9,6 +9,7 @@ public interface ICuentaService {
 
     CuentaResponseDTOView detallePorId (Long id);
     CuentaResponseDTO detallePorNombrePassword(CuentaDTO cuentaDTO);
+    CuentaResponseDTO detallePorIdCuenta (Long id);
     CuentaResponseDTO crear(CuentaRequestDTOCreate cuentaRequestDTOCreate, Usuario usuario);
     CuentaResponseDTO crearPorIdUsuario(CuentaRequestDTOCreate cuentaRequestDTOCreate, Long id);
     CuentaResponseDTO editar(Long id , CuentaRequestDTO cuentaRequestDTO);

@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+
 @RestController
 @RequestMapping("/movimiento")
 public class MovimientoController {
@@ -30,10 +32,20 @@ public class MovimientoController {
     }
 
     @PutMapping("/{cuentaId}/credito")
-    @Operation(description = "Se annade dinero a tu cuenta")
-    public ResponseEntity<MovimientoResponseDTO> credito(@PathVariable Long cuentaId,
+    @Operation(description = "Se annade dinero a tu cuenta, pero pide nombre y password.Se hace para procedimiento visible.")
+    public ResponseEntity<MovimientoResponseDTO> creditoConCuenta(@PathVariable Long cuentaId,
                                                          @RequestBody MovimientoRequestDTO request){
-        return ResponseEntity.ok(service.credito(request ,cuentaId));
+        return ResponseEntity.ok(service.creditoConCuenta(request ,cuentaId));
+    }
+
+
+    @PutMapping("/{cuentaId}/interno/credito")
+    @Operation(description = "Se annade dinero a tu cuenta, pero pide nombre y password" +
+            ".Se hace para procedimiento interno.")
+    public ResponseEntity<MovimientoResponseDTO> creditoSinCuenta(@PathVariable Long cuentaId,
+                                                                  @RequestBody BigDecimal dineno){
+        return ResponseEntity.ok(service.creditoSinCuenta(dineno ,cuentaId));
+
     }
 
     @PutMapping("/{cuentaId}/debito")

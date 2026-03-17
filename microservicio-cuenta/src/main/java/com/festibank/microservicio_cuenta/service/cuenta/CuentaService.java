@@ -45,6 +45,14 @@ public class CuentaService implements ICuentaService{
     }
 
     @Override
+    public CuentaResponseDTO detallePorIdCuenta(Long id) {
+        Cuenta cuenta = repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"La cuenta no existe"));
+
+        return CuentaMapper.toDTO(cuenta);
+    }
+
+    @Override
     @Transactional
     public CuentaResponseDTO crear(CuentaRequestDTOCreate cuentaRequestDTOCreate ,
                                    Usuario usuario) {

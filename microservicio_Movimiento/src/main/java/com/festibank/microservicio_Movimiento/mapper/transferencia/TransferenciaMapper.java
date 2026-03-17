@@ -28,7 +28,6 @@ public class TransferenciaMapper {
 
         TransferenciaResponseDTOListado response = new TransferenciaResponseDTOListado();
         response.setListaTransferencia(lista);
-
         return response;
     }
 
