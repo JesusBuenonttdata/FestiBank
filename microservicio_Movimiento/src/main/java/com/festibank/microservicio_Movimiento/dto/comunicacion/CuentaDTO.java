@@ -15,7 +15,6 @@ public class CuentaDTO {
 
     private Long id;
     private String nombre;
-//    private int password;
     private String iban;
     private TipoCuenta tipo;
     private EstadoCuenta estado;

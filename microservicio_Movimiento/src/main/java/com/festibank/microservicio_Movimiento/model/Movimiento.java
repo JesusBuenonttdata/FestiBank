@@ -24,7 +24,7 @@ public class Movimiento {
     private Long cuentaId;
     private BigDecimal importe;
     private TipoMovimiento tipo; // DEBITO o CREDITO
-    private String referencia;
+    private String referencia; // Es el concepto del movimiento ,
     private LocalDateTime fechaCreacion;
 
 

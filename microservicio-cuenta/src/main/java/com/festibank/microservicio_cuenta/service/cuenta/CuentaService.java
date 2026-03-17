@@ -1,15 +1,11 @@
 package com.festibank.microservicio_cuenta.service.cuenta;
 
 import com.festibank.microservicio_cuenta.dto.cuenta.*;
-import com.festibank.microservicio_cuenta.dto.usuario.UsuarioRequestDTOCreate;
 import com.festibank.microservicio_cuenta.mapper.cuenta.CuentaMapper;
-import com.festibank.microservicio_cuenta.mapper.usuario.UsuarioMapper;
 import com.festibank.microservicio_cuenta.model.Cuenta;
 import com.festibank.microservicio_cuenta.model.Usuario;
 import com.festibank.microservicio_cuenta.repository.CuentaRepository;
 import com.festibank.microservicio_cuenta.repository.UsuarioRepository;
-import com.festibank.microservicio_cuenta.service.usuario.IUsuarioService;
-import com.festibank.microservicio_cuenta.service.usuario.UsuarioService;
 import com.festibank.microservicio_cuenta.utils.EstadoCuenta;
 import net.datafaker.Faker;
 import org.springframework.beans.factory.annotation.Autowired;

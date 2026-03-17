@@ -55,5 +55,4 @@ public class MovimientoController {
         return ResponseEntity.ok(service.debito(request ,cuentaId));
     }
 
-
 }

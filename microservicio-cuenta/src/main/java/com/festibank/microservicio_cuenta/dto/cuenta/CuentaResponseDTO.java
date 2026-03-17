@@ -1,6 +1,6 @@
 package com.festibank.microservicio_cuenta.dto.cuenta;
 
-import com.festibank.microservicio_cuenta.model.Usuario;
+
 import com.festibank.microservicio_cuenta.utils.EstadoCuenta;
 import com.festibank.microservicio_cuenta.utils.TipoCuenta;
 import lombok.AllArgsConstructor;

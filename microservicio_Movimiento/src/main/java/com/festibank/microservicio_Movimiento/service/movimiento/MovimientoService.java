@@ -74,12 +74,10 @@ public class MovimientoService implements IMovimientoService {
         Movimiento movimiento = new Movimiento();
 
         //añadir saldo nuevo a la cuenta
-
         BigDecimal saldoSumado = cuentaModificada.getSaldo().add(dinero);
         cuentaModificada.setSaldo(saldoSumado);
 
         //Guardar el saldo nuevo
-
         cuenta.editarSaldo(cuentaId,saldoSumado);
 
         movimiento.setCuentaId(cuentaId);
@@ -95,6 +93,7 @@ public class MovimientoService implements IMovimientoService {
 
     @Override
     public MovimientoResponseDTO debito(MovimientoRequestDTO request, Long cuentaId) {
+
         CuentaRequestDTO cuentaRequestDTO = new CuentaRequestDTO(request.getNombre(),request.getPassword());
         CuentaDTO cuentaModificada = cuenta.detallePorNombrePassword(cuentaRequestDTO);
 

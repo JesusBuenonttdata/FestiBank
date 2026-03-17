@@ -13,7 +13,6 @@ public class MicroservicioCuentaApplication {
 		SpringApplication app = new SpringApplication(MicroservicioCuentaApplication.class);
 		app.setWebApplicationType(WebApplicationType.SERVLET);
 		app.run(args);
-		//SpringApplication.run(MicroservicioCuentaApplication.class, args);
 	}
 
 }

@@ -12,5 +12,5 @@ public interface TransferenciaRepository extends JpaRepository<Transferencia,Lon
 
 
     List<Transferencia> findByCuentaOrigenIdOrderByFechaCreacionDesc(Long cuentaId);
-//    List<Transferencia> findByCuentaIdOrderByFechaCreacionDesc(Long cuentaId);
+
 }
