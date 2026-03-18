@@ -10,5 +10,5 @@ import lombok.NoArgsConstructor;
 public class CuentaResponseDTOView {
 
     private String nombre;
-    private int password;
+    private Integer password;
 }

@@ -35,7 +35,7 @@ public class CuentaService implements ICuentaService{
     @Override
     public CuentaResponseDTO detallePorNombrePassword(CuentaDTO cuentaDTO) {
         Cuenta cuenta = repository.findByNombreAndPassword(cuentaDTO.getNombre(),
-                        cuentaDTO.getPassword())
+                        String.valueOf(cuentaDTO.getPassword()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"La cuenta no existe"));
         return CuentaMapper.toDTO(cuenta);
     }

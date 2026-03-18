@@ -23,7 +23,7 @@ public class Cuenta {
     private Long id;
 
     private String nombre;
-    private int password; //es diferente al usuario , se genera sola
+    private Integer password; //es diferente al usuario , se genera sola
     private String iban; // se genera automáticamente
     private TipoCuenta tipo; // Si es cuenta corriente o ahorro
     private EstadoCuenta estado; // Si la cuenta está activa o bloqueada
